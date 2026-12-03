@@ -5,7 +5,7 @@ open a profile and edit it.
 
 > **Example repository for a thesis proof of concept.** This project is one
 > of the repositories that the AI agents of
-> [*A Novel Framework for Delegated Authorization and AI Agent Interoperability in Cloud Software Engineering Workflows*](https://github.com/DarkGh0st03/delegation) work on. It is a real, runnable application, but it
+> [*DeleMAS: A Novel Framework for Delegated Authorization and AI Agent Interoperability in Cloud Software Engineering Workflows*](https://github.com/DarkGh0st03/DeleMAS) work on. It is a real, runnable application, but it
 > exists to show the delegation mechanism of that proof of concept at work.
 > See [Role in the proof of concept](#role-in-the-proof-of-concept).
 
