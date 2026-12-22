@@ -1,6 +1,7 @@
 import { FormEvent, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { homePath, useSession } from "../auth/session.js";
+import { Alert, Button, Card, TextField } from "../components/ui.js";
 
 export function LoginPage() {
   const { session, signIn } = useSession();
@@ -31,7 +32,7 @@ export function LoginPage() {
 
   return (
     <section className="login-page">
-      <div className="login-card">
+      <Card className="login-card">
         <div className="login-brand">
           <span className="brand-mark" aria-hidden="true">✦</span>
           <div>
@@ -42,35 +43,31 @@ export function LoginPage() {
         <p className="page-subtitle">Sign in to IAM Console with your account.</p>
 
         <form className="login-form" onSubmit={handleSubmit}>
-          <label>
-            Username
-            <input
-              name="username"
-              autoComplete="username"
-              autoFocus
-              value={username}
-              onChange={(event) => setUsername(event.target.value)}
-            />
-          </label>
+          <TextField
+            label="Username"
+            name="username"
+            autoComplete="username"
+            autoFocus
+            value={username}
+            onChange={(event) => setUsername(event.target.value)}
+          />
 
-          <label>
-            Password
-            <input
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-            />
-          </label>
+          <TextField
+            label="Password"
+            name="password"
+            type="password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+          />
 
-          {error ? <p className="error-message" role="alert">{error}</p> : null}
+          {error ? <Alert tone="danger">{error}</Alert> : null}
 
-          <button type="submit" disabled={submitting}>
+          <Button type="submit" disabled={submitting}>
             {submitting ? "Signing in..." : "Sign in"}
-          </button>
+          </Button>
         </form>
-      </div>
+      </Card>
     </section>
   );
 }

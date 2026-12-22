@@ -86,6 +86,37 @@ administrator account is not one of the managed users: it does not appear in
 the user list and cannot be edited from the console. All accounts start
 `ACTIVE`.
 
+## User interface conventions
+
+Every screen is built from the shared components in
+`apps/frontend/src/components/ui.tsx` and the single stylesheet
+`apps/frontend/src/styles.css`. New screens use them instead of new markup or
+new CSS; there is no UI library.
+
+| Component | Use |
+|---|---|
+| `Button` | `variant`: `primary` (main action, at most one per form or card), `secondary` (other actions), `danger` (removes or blocks something), `success` (positive confirmation). Pass `type="submit"` to submit a form |
+| `Badge` | short state label, with a `tone` |
+| `Card` | white surface that groups content, with an optional `title` |
+| `Alert` | outcome of an operation or loading error, with a `tone`; inside a form, place it above the buttons |
+| `TextField`, `SelectField`, `TextAreaField` | labelled control, with optional `hint` and `error`; other props go to the native element |
+| `Dialog` | modal question or short form: `open`, `title`, `onClose`, `actions` |
+| `UserAvatar`, `DepartmentTag`, `UserStatusBadge` | identity, department and account status of a user (own files in `components/`) |
+
+- **Tones** are the same everywhere: `success`, `warning`, `danger`, `info`,
+  `neutral`. A state is always written as text; colour only supports it.
+  `UserStatusBadge` maps each account status to a tone.
+- **Colours, radii and shadows** come from the variables at the top of
+  `styles.css`. Petrol green (`--brand`) is for the top bar, links and primary
+  buttons; surfaces are neutral. Each department keeps its own colour.
+- **Layout**: a page is a `<section>` with a `.page-header` (title on the
+  left, page-level state or actions on the right) followed by cards. Forms use
+  `.form-grid` (two columns, one on narrow screens) and end with
+  `.form-actions`.
+- **Narrow screens**: the only breakpoint is 700px, at the end of
+  `styles.css`. Content must not scroll horizontally from 390px up.
+- **Keyboard**: use real links and buttons, and keep the visible focus outline.
+
 ## Mock database
 
 There is no database server. `InMemoryUserRepository`
@@ -178,6 +209,7 @@ iam-console-poc/
 │           ├── api/{http,auth-api,users-api}.ts
 │           ├── auth/session.tsx
 │           ├── components/
+│           │   ├── ui.tsx
 │           │   ├── DepartmentTag.tsx
 │           │   ├── UserAvatar.tsx
 │           │   └── UserStatusBadge.tsx
@@ -210,7 +242,8 @@ iam-console-poc/
 │   ├── frontend/
 │   │   ├── LoginPage.test.tsx
 │   │   ├── MyAccountPage.test.tsx
-│   │   └── UserDetailPage.test.tsx
+│   │   ├── UserDetailPage.test.tsx
+│   │   └── ui.test.tsx
 │   └── e2e/
 │       ├── authentication.spec.ts
 │       └── user-profile.spec.ts
@@ -284,5 +317,8 @@ merge.
   sign-in, used by the experiments up to 13/12/2026 (administrator identified
   by a demonstration header). The branch `baseline-before-account-suspension`
   is an older reference and is left unchanged.
-- `baseline-v2-authentication`: the current baseline, with sign-in, for the
-  comparative Account Suspension sessions.
+- `baseline-v2-authentication` (`6302829`): the first baseline with sign-in.
+- `baseline-v2-runner-profile` (`5820675`): the same application with the
+  updated test profile; the last version before the interface review.
+- `baseline-v3-ui`: the same features with a reviewed, responsive interface
+  and shared components.

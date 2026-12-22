@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes, useNavigate } from "react-router-dom";
+import { Button } from "./components/ui.js";
 import { homePath, RequireRole, SessionProvider, useSession } from "./auth/session.js";
 import { LoginPage } from "./pages/LoginPage.js";
 import { MyAccountPage } from "./pages/MyAccountPage.js";
@@ -21,7 +22,7 @@ function SessionControls() {
         Signed in as <strong>{session.displayName}</strong>
         <span className="session-username">({session.username})</span>
       </span>
-      <button type="button" className="logout-button" onClick={handleLogout}>Log out</button>
+      <Button variant="secondary" onClick={handleLogout}>Log out</Button>
     </div>
   );
 }
@@ -42,7 +43,7 @@ function SessionHeader() {
 
 function FallbackRoute() {
   const { session } = useSession();
-  if (session === undefined) return <p>Loading...</p>;
+  if (session === undefined) return <p className="loading">Loading...</p>;
   return <Navigate to={session ? homePath(session.role) : "/login"} replace />;
 }
 

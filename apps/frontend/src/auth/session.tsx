@@ -53,7 +53,7 @@ export function useSession(): SessionContextValue {
 /** Renders its children only for a signed-in account of the given role. */
 export function RequireRole({ role, children }: { role: AccountRole; children: ReactNode }) {
   const { session } = useSession();
-  if (session === undefined) return <p>Loading...</p>;
+  if (session === undefined) return <p className="loading">Loading...</p>;
   if (session === null) return <Navigate to="/login" replace />;
   if (session.role !== role) return <Navigate to={homePath(session.role)} replace />;
   return <>{children}</>;

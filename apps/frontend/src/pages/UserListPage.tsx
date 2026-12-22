@@ -5,9 +5,10 @@ import { listUsers } from "../api/users-api.js";
 import { DepartmentTag } from "../components/DepartmentTag.js";
 import { UserAvatar } from "../components/UserAvatar.js";
 import { UserStatusBadge } from "../components/UserStatusBadge.js";
+import { Alert, Card } from "../components/ui.js";
 
 export function UserListPage() {
-  const [users, setUsers] = useState<UserSummary[]>([]);
+  const [users, setUsers] = useState<UserSummary[]>();
   const [error, setError] = useState<string>();
 
   useEffect(() => {
@@ -16,7 +17,7 @@ export function UserListPage() {
     });
   }, []);
 
-  const departments = new Set(users.map((user) => user.department)).size;
+  const departments = new Set(users?.map((user) => user.department)).size;
 
   return (
     <section>
@@ -25,26 +26,32 @@ export function UserListPage() {
           <p className="eyebrow">Administration</p>
           <h1>Users</h1>
           <p className="page-subtitle">
-            {users.length} people across {departments} departments
+            {users ? `${users.length} people across ${departments} departments` : error ? "The user list is not available." : "Loading users..."}
           </p>
         </div>
       </div>
 
-      {error ? <p className="error-message">{error}</p> : null}
+      {error ? <Alert tone="danger">{error}</Alert> : null}
 
-      <div className="user-grid">
-        {users.map((user) => (
-          <Link className="user-card" to={`/users/${user.id}`} key={user.id}>
-            <UserAvatar name={user.displayName} department={user.department} />
-            <div className="user-card-main">
-              <strong>{user.displayName}</strong>
-              <span>{user.email}</span>
-            </div>
-            <DepartmentTag department={user.department} />
-            <UserStatusBadge status={user.status} />
-          </Link>
-        ))}
-      </div>
+      {users ? (
+        <Card className="card-flush">
+          <ul className="user-list">
+            {users.map((user) => (
+              <li className="user-row" key={user.id}>
+                <Link className="user-link" to={`/users/${user.id}`}>
+                  <UserAvatar name={user.displayName} department={user.department} />
+                  <span className="user-main">
+                    <strong>{user.displayName}</strong>
+                    <span>{user.email}</span>
+                  </span>
+                  <DepartmentTag department={user.department} />
+                  <UserStatusBadge status={user.status} />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      ) : null}
     </section>
   );
 }

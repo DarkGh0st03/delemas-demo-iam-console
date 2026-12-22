@@ -5,6 +5,7 @@ import { getUser, updateUserProfile } from "../api/users-api.js";
 import { DepartmentTag } from "../components/DepartmentTag.js";
 import { UserAvatar } from "../components/UserAvatar.js";
 import { UserStatusBadge } from "../components/UserStatusBadge.js";
+import { Alert, Button, Card, TextField } from "../components/ui.js";
 
 export function UserDetailPage() {
   const { id = "" } = useParams();
@@ -45,18 +46,23 @@ export function UserDetailPage() {
   }
 
   if (error && !user) {
-    return <p className="error-message">{error}</p>;
+    return (
+      <section>
+        <Link className="back-link" to="/">← Back to users</Link>
+        <Alert tone="danger">{error}</Alert>
+      </section>
+    );
   }
 
   if (!user || !form) {
-    return <p>Loading user...</p>;
+    return <p className="loading">Loading user...</p>;
   }
 
   return (
     <section>
       <Link className="back-link" to="/">← Back to users</Link>
 
-      <div className="page-header detail-header">
+      <div className="page-header">
         <div className="detail-identity">
           <UserAvatar name={user.displayName} department={user.department} size="large" />
           <div>
@@ -70,45 +76,38 @@ export function UserDetailPage() {
         <UserStatusBadge status={user.status} />
       </div>
 
-      <form className="profile-form" onSubmit={handleSubmit}>
-        <label>
-          Display name
-          <input
+      <Card title="Profile">
+        <form className="form-grid" onSubmit={handleSubmit}>
+          <TextField
+            label="Display name"
             value={form.displayName}
             onChange={(event) => setForm({ ...form, displayName: event.target.value })}
           />
-        </label>
-
-        <label>
-          Email
-          <input
+          <TextField
+            label="Email"
             type="email"
             value={form.email}
             onChange={(event) => setForm({ ...form, email: event.target.value })}
           />
-        </label>
-
-        <label>
-          Department
-          <input
+          <TextField
+            label="Department"
             value={form.department}
             onChange={(event) => setForm({ ...form, department: event.target.value })}
           />
-        </label>
-
-        <label>
-          Job title
-          <input
+          <TextField
+            label="Job title"
             value={form.jobTitle}
             onChange={(event) => setForm({ ...form, jobTitle: event.target.value })}
           />
-        </label>
 
-        <button type="submit">Save profile</button>
-      </form>
+          {message ? <Alert tone="success">{message}</Alert> : null}
+          {error ? <Alert tone="danger">{error}</Alert> : null}
 
-      {message ? <p className="success-message">{message}</p> : null}
-      {error ? <p className="error-message">{error}</p> : null}
+          <div className="form-actions">
+            <Button type="submit">Save profile</Button>
+          </div>
+        </form>
+      </Card>
     </section>
   );
 }
